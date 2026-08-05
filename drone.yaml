@@ -1,0 +1,43 @@
+l: 7.07e-2
+mass_rotor: 2.96e-3
+inertia_rotor: [1.0e-10, 5.0e-8, 5.0e-8]
+mass_dbody: 32.16e-3
+inertia_dbody: [3.3e-5, 3.6e-5, 5.9e-5]
+
+
+
+x_dbody: [0.0, 0.0, 1.0]
+omega_dbody: [0.0, 0.0, 0.0]
+omega_dot_dbody: [0.0, 0.0, 0.0]
+x_ddot_dbody: [0.0, 0.0, 0.0]
+
+
+step_size: 0.002
+total_time: 0.8
+
+
+controller_dt: 0.002
+wp_threshold: 0.2
+controller_gravity: 9.81
+controller_kF: 1.5e-6
+controller_kM: 3.0e-8
+controller_aero_sigma: 2.9e3
+controller_motor_time_constant: 0.05
+
+# Position PD tuned for a direct acceleration command (single outer loop).
+controller_kp_pos: [2.0, 2.0, 2.0]
+controller_kd_pos: [3.0, 3.0, 3.0]
+
+# cf21bl baseline from Bitcraze attitude/rate default gains.
+controller_kp_att: [6.0, 6.0, 6.0]
+controller_kp_rate: [200.0, 200.0, 120.0]
+
+controller_max_tilt_deg: 30.0
+controller_max_omega: 2500.0
+controller_min_omega: 0.0
+controller_initial_omega: [0.0, 0.0, 0.0, 0.0]
+waypoints:
+  - [0.0, 0.0, 1.0]
+  - [1.0, 0.0, 1.0]
+  - [1.0, 1.0, 1.0]
+  - [0.0, 1.0, 1.0]
