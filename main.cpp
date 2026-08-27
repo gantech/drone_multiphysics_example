@@ -40,9 +40,14 @@ int main(int argc, char** argv) {
             aero.step();
 
             // Exchange outputs as inputs for next iteration
-            controller.set_inputs(send_controller_inputs(controller.outputs(), drone.outputs(), aero.outputs()));
-            drone.set_inputs(send_dynamics_inputs(controller.outputs(), drone.outputs(), aero.outputs()));
-            aero.set_inputs(send_aero_inputs(controller.outputs(), drone.outputs(), aero.outputs()));
+            controller.set_inputs(drone.outputs());
+
+            // combine jsons
+            auto drone_inputs = aero.outputs();
+            drone_inputs.update(controller.outputs());
+            drone.set_inputs(drone_inputs);
+
+            aero.set_inputs(drone.outputs());
 
             // Advance time for next iteration
             controller.advance_timestep();

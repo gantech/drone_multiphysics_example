@@ -4,24 +4,10 @@
 #include <cstddef>
 #include <string>
 #include <yaml-cpp/yaml.h>
-
+#include "json_inputs.h"
 
 
 namespace Aero {
-
-struct Inputs {
-    std::array<double, 3> pos{};
-    std::array<double, 3> vel{};
-    std::array<double, 4> q{};
-    std::array<double, 3> omega{};
-    std::array<double, 4> rotor_omega{};
-};
-
-struct Outputs {
-    std::array<double, 4> f_thrust{};
-    std::array<double, 4> tau_aero{};
-    std::array<double, 3> f_drag{};
-};
 
 class DroneAero {
 public:
@@ -31,13 +17,13 @@ public:
 
     explicit DroneAero(const std::string& yaml_file);
 
-    Inputs& input_at(const TimeLevel level);
-    const Inputs& input_at(const TimeLevel level) const;
+    json input_at(const TimeLevel level);
+    const json input_at(const TimeLevel level) const;
 
-    void set_inputs(const Inputs& input_np1);
-    Inputs predict_inputs();
-    Outputs& outputs();
-    const Outputs& outputs() const;
+    void set_inputs(const json& input_np1);
+    json predict_inputs();
+    json outputs();
+    const json outputs() const;
     void step();
     void advance_time_step();
 

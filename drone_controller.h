@@ -4,24 +4,10 @@
 #include <cstddef>
 #include <string>
 #include <vector>
-
 #include <yaml-cpp/yaml.h>
-
-
+#include "json_inputs.h"
 
 namespace Control {
-
-struct Inputs {
-    std::array<double, 3> pos{};
-    std::array<double, 3> vel{};
-    std::array<double, 4> q{};
-    std::array<double, 3> omega{};
-    std::array<double, 4> rotor_omega{};
-};
-
-struct Outputs {
-    std::array<double, 4> tau_control{};
-};
 
 class DroneController {
 public:
@@ -41,16 +27,16 @@ public:
 
     explicit DroneController(const std::string& yaml_file);
 
-    Inputs& input_at(const TimeLevel level);
-    const Inputs& input_at(const TimeLevel level) const;
+    json input_at(const TimeLevel level);
+    const json input_at(const TimeLevel level) const;
 
     State& state_at(const TimeLevel level);
     const State& state_at(const TimeLevel level) const;
-    Outputs& outputs();
-    const Outputs& outputs() const;
+    json outputs();
+    const json outputs() const;
 
-    void set_inputs(const Inputs& input_np1);
-    Inputs predict_inputs();
+    void set_inputs(const json& input_np1);
+    json predict_inputs();
     void step();
     void advance_timestep();
 
