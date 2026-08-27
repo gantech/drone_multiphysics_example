@@ -8,6 +8,7 @@
 #include <cmath>
 #include <limits>
 
+
 namespace Control {
 
 DroneController::DroneController(const std::string& yaml_file) {
@@ -24,27 +25,26 @@ DroneController::DroneController(const std::string& yaml_file) {
     }
 }
 
-DroneController::Inputs& DroneController::input_at(const TimeLevel level) { return input_history_[idx(level)]; }
+json DroneController::input_at(const TimeLevel level) { return input_history_[idx(level)]; }
 
-const DroneController::Inputs& DroneController::input_at(const TimeLevel level) const { return input_history_[idx(level)]; }
+const json DroneController::input_at(const TimeLevel level) const { return input_history_[idx(level)]; }
 
 DroneController::State& DroneController::state_at(const TimeLevel level) { return state_history_[idx(level)]; }
 
 const DroneController::State& DroneController::state_at(const TimeLevel level) const { return state_history_[idx(level)]; }
 
-DroneController::Outputs& DroneController::outputs() { return outputs_; }
+json DroneController::outputs() { return outputs_; }
 
-const DroneController::Outputs& DroneController::outputs() const { return outputs_; }
+const json DroneController::outputs() const { return outputs_; }
 
-void DroneController::set_inputs(const Inputs& input_np1) {
+void DroneController::set_inputs(const json& input_np1) {
     input_history_[idx(TimeLevel::NP1)] = input_np1;
 }
 
-DroneController::Inputs DroneController::predict_inputs() {
+json DroneController::predict_inputs() {
     const auto& nm2 = input_history_[idx(TimeLevel::NM2)];
     const auto& nm1 = input_history_[idx(TimeLevel::NM1)];
     const auto& n = input_history_[idx(TimeLevel::N)];
-
     Inputs predicted{};
     predicted.pos = predict_array3(nm2.pos, nm1.pos, n.pos);
     predicted.vel = predict_array3(nm2.vel, nm1.vel, n.vel);

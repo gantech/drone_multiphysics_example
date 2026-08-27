@@ -13,19 +13,19 @@ DroneAero::DroneAero(const std::string& yaml_file) {
     input_history_.fill(Inputs{});
 }
 
-DroneAero::Inputs& DroneAero::input_at(const TimeLevel level) { return input_history_[idx(level)]; }
+json DroneAero::input_at(const TimeLevel level) { return input_history_[idx(level)]; }
 
-const DroneAero::Inputs& DroneAero::input_at(const TimeLevel level) const { return input_history_[idx(level)]; }
+const json DroneAero::input_at(const TimeLevel level) const { return input_history_[idx(level)]; }
 
-DroneAero::Outputs& DroneAero::outputs() { return outputs_; }
+json DroneAero::outputs() { return outputs_; }
 
-const DroneAero::Outputs& DroneAero::outputs() const { return outputs_; }
+const json DroneAero::outputs() const { return outputs_; }
 
-void DroneAero::set_inputs(const Inputs& input_np1) {
+void DroneAero::set_inputs(const json& input_np1) {
     input_history_[idx(TimeLevel::NP1)] = input_np1;
 }
 
-DroneAero::Inputs DroneAero::predict_inputs() {
+json DroneAero::predict_inputs() {
     const auto& nm2 = input_history_[idx(TimeLevel::NM2)];
     const auto& nm1 = input_history_[idx(TimeLevel::NM1)];
     const auto& n = input_history_[idx(TimeLevel::N)];

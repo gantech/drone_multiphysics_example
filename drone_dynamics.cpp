@@ -110,16 +110,18 @@ DroneDynamics::DroneDynamics(const std::string& yaml_file)
     system_ = std::make_unique<SystemType>(model_.CreateSystemWithSolver<>());
 }
 
-DroneDynamics::Inputs& DroneDynamics::input_at(const TimeLevel level) { return input_history_[idx(level)]; }
+json DroneDynamics::input_at(const TimeLevel level) { return input_history_[idx(level)]; }
 
-const DroneDynamics::Inputs& DroneDynamics::input_at(const TimeLevel level) const { return input_history_[idx(level)]; }
+const json DroneDynamics::input_at(const TimeLevel level) const { return input_history_[idx(level)]; }
 
-DroneDynamics::Outputs& DroneDynamics::outputs() { return outputs_; }
+json DroneDynamics::outputs() { return outputs_; }
 
-const DroneDynamics::Outputs& DroneDynamics::outputs() const { return outputs_; }
+const json DroneDynamics::outputs() const { return outputs_; }
 
-void DroneDynamics::set_inputs(const Inputs& input_np1) {
-    input_history_[idx(TimeLevel::NP1)] = input_np1;
+void DroneDynamics::set_inputs(const json& input_np1_j) {
+    input_history_[idx(TimeLevel::NP1)] = input_np1_j;
+
+    auto && input_np1 = input_history_[idx(TimeLevel::NP1)];
 
     auto& [state, elements, constraints, solver] = *system_;
     // TODO: This is technically wrong. I need to predict the state at the next time step and use that information to set the forces direction. But this will do for now. 
@@ -215,7 +217,7 @@ void DroneDynamics::set_inputs(const Inputs& input_np1) {
     Kokkos::deep_copy(state.f, f);
 }
 
-DroneDynamics::Inputs DroneDynamics::predict_inputs() {
+json DroneDynamics::predict_inputs() {
     const auto& nm2 = input_history_[idx(TimeLevel::NM2)];
     const auto& nm1 = input_history_[idx(TimeLevel::NM1)];
     const auto& n = input_history_[idx(TimeLevel::N)];

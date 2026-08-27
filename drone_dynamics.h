@@ -11,24 +11,9 @@
 #include <model/model.hpp>
 #include <step/step.hpp>
 #include <yaml-cpp/yaml.h>
+#include "json_inputs.h"
 
 namespace Dynamics {
-
-struct Inputs {
-    std::array<double, 4> f_thrust{};
-    std::array<double, 4> tau_aero{};
-    std::array<double, 4> tau_control{};
-    std::array<double, 3> f_drag{};
-};
-
-struct Outputs {
-    std::array<double, 3> pos{};
-    std::array<double, 3> vel{};
-    std::array<double, 4> q{};
-    std::array<double, 3> omega{};
-    std::array<double, 4> rotor_omega{};
-};
-
 class DroneDynamics {
 public:
     enum class TimeLevel : std::size_t { NM2 = 0, NM1 = 1, N = 2, NP1 = 3 };
@@ -37,13 +22,13 @@ public:
     
     explicit DroneDynamics(const std::string& yaml_file);
 
-    Inputs& input_at(const TimeLevel level);
-    const Inputs& input_at(const TimeLevel level) const;
-    Outputs& outputs();
-    const Outputs& outputs() const;
+    json input_at(const TimeLevel level);
+    const json input_at(const TimeLevel level) const;
+    json outputs();
+    const json outputs() const;
 
-    void set_inputs(const Inputs& input_np1);
-    Inputs predict_inputs();
+    void set_inputs(const json& input_np1);
+    json predict_inputs();
     void advance_time_step();
     bool step();
     void print_state(const int i) const;
